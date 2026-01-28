@@ -1,0 +1,108 @@
+// VASI App
+// Copyright © 2026 by agsstwn
+
+const firebaseConfig = {
+  apiKey: "API_KEY_KAMU",
+  authDomain: "PROJECT.firebaseapp.com",
+  projectId: "PROJECT"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let coin = 0;
+let premium = false;
+let i = 0;
+
+const motivasi = [
+  {judul:"Ambisi", isi:"Kejar mimpimu walau pelan."},
+  {judul:"Orang Tua", isi:"Bekerjalah agar mereka bangga."},
+  {judul:"Sholat", isi:"Sholat adalah kekuatan jiwa."}
+];
+
+// AUTH
+function register(){ auth.createUserWithEmailAndPassword(email.value,password.value); }
+function login(){ auth.signInWithEmailAndPassword(email.value,password.value); }
+function googleLogin(){
+  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+}
+function logout(){ auth.signOut(); }
+
+// SESSION
+auth.onAuthStateChanged(u=>{
+  if(u){
+    auth.style.display="none";
+    dashboard.style.display="block";
+    userEmail.innerText=u.email;
+    loadUser(u.uid);
+  }else{
+    auth.style.display="block";
+    dashboard.style.display="none";
+  }
+});
+
+function loadUser(uid){
+  db.collection("users").doc(uid).get().then(d=>{
+    if(d.exists){
+      coin=d.data().coin||0;
+      premium=d.data().premium||false;
+    }else{
+      db.collection("users").doc(uid).set({coin:0,premium:false});
+    }
+    updateUI();
+  });
+}
+
+function saveUser(){
+  db.collection("users").doc(auth.currentUser.uid)
+    .update({coin,premium});
+}
+
+function updateUI(){
+  document.getElementById("coin").innerText=coin;
+  document.getElementById("status").innerText=premium?"PREMIUM":"FREE";
+}
+
+// CHECK-IN
+function checkIn(){
+  coin+=10;
+  saveUser();
+  updateUI();
+  alert("+10 coin");
+}
+
+// PREMIUM
+function buyMonthly(){
+  premium=true;
+  saveUser();
+  updateUI();
+  alert("Premium Bulanan Aktif");
+}
+function buyYearly(){
+  premium=true;
+  saveUser();
+  updateUI();
+  alert("Premium Tahunan Aktif");
+}
+
+// REFERRAL
+function shareReferral(){
+  navigator.share({
+    title:"VASI",
+    text:"Aplikasi motivasi VASI",
+    url:location.href
+  });
+}
+
+// MOTIVASI
+function nextMotivasi(){
+  if(!premium && i>0){
+    alert("Upgrade Premium untuk lanjut");
+    return;
+  }
+  judul.innerText=motivasi[i].judul;
+  isi.innerText=motivasi[i].isi;
+  i=(i+1)%motivasi.length;
+}
+nextMotivasi();

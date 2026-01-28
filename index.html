@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>VASI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <img src="assets/logo.png" class="logo">
+  <h1>VASI</h1>
+
+  <!-- LOGIN -->
+  <div id="auth">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="register()">Daftar</button>
+    <button onclick="googleLogin()">Login Google</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" style="display:none">
+    <h3>Halo <span id="userEmail"></span></h3>
+
+    <p>💰 Coin: <span id="coin">0</span></p>
+    <p>Status: <b id="status">FREE</b></p>
+
+    <button onclick="checkIn()">Check-in Harian</button>
+    <button onclick="shareReferral()">Undang Teman</button>
+
+    <!-- PREMIUM -->
+    <div class="premium">
+      <h4>Premium Tanpa Iklan</h4>
+      <button onclick="buyMonthly()">Rp 15.000 / Bulan</button>
+      <button onclick="buyYearly()">Rp 120.000 / Tahun</button>
+    </div>
+
+    <div class="motivasi">
+      <h3 id="judul"></h3>
+      <p id="isi"></p>
+      <button onclick="nextMotivasi()">Motivasi Selanjutnya</button>
+    </div>
+
+    <button onclick="logout()">Logout</button>
+
+    <p class="copyright">© 2026 VASI — Copyright by agsstwn</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
